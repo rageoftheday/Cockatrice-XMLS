@@ -8,16 +8,21 @@ permissions:
 
 jobs:
   build:
+    name: Build ${{ matrix.target }}
+
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: windows-latest
             target: Windows-x64
+
           - os: macos-15-intel
             target: macOS-Intel
+
           - os: macos-14
             target: macOS-ARM64
+
           - os: ubuntu-22.04
             target: Linux-x64
 
@@ -25,51 +30,77 @@ jobs:
 
     defaults:
       run:
-        working-directory: Importer
+        working-directory: Cockatrice_Oracle_XML_Importer_v1.0.0-rc5_Build_Source
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
-      - name: Install dependencies
-        run: python -m pip install -r requirements.txt
+      - name: Install Linux system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk libgl1 libglib2.0-0
 
-      - name: Validate Python
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pyinstaller ijson certifi
+
+      - name: Validate Python source
         run: python -m py_compile importer.pyw
 
-      - name: Build application
+      - name: Verify Tkinter
+        run: python -c "import tkinter; print('Tkinter available')"
+
+      - name: Build standalone application
         run: python -m PyInstaller --noconfirm --clean --onedir --windowed --noupx --name Cockatrice-Universal-Importer --collect-all ijson --collect-all certifi importer.pyw
 
-      - name: Package Windows
+      - name: Package Windows application
         if: runner.os == 'Windows'
         shell: pwsh
-        run: Compress-Archive -Path dist/Cockatrice-Universal-Importer -DestinationPath Cockatrice-Universal-Importer-${{ matrix.target }}.zip
+        run: |
+          Compress-Archive -Path dist/Cockatrice-Universal-Importer -DestinationPath Cockatrice-Universal-Importer-${{ matrix.target }}.zip -Force
 
-      - name: Package macOS
+      - name: Package macOS application
         if: runner.os == 'macOS'
-        run: ditto -c -k --sequesterRsrc --keepParent dist/Cockatrice-Universal-Importer.app Cockatrice-Universal-Importer-${{ matrix.target }}.zip
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent dist/Cockatrice-Universal-Importer.app Cockatrice-Universal-Importer-${{ matrix.target }}.zip
 
-      - name: Package Linux
+      - name: Package Linux application
         if: runner.os == 'Linux'
-        run: tar -czf Cockatrice-Universal-Importer-${{ matrix.target }}.tar.gz -C dist Cockatrice-Universal-Importer
+        run: |
+          tar -czf Cockatrice-Universal-Importer-${{ matrix.target }}.tar.gz -C dist Cockatrice-Universal-Importer
 
-      - name: Generate checksums
+      - name: Generate SHA-256 checksums
         shell: python
         run: |
-          import pathlib, hashlib
+          import pathlib
+          import hashlib
+
           for p in pathlib.Path('.').glob('Cockatrice-Universal-Importer-*'):
-              if p.is_file():
-                  pathlib.Path(str(p)+'.sha256').write_text(
-                      hashlib.sha256(p.read_bytes()).hexdigest()
-                      + '  ' + p.name + '\n'
+              if p.is_file() and p.suffix in ('.zip', '.gz'):
+                  with p.open('rb') as f:
+                      digest = hashlib.file_digest(f, 'sha256').hexdigest()
+
+                  checksum = pathlib.Path(str(p) + '.sha256')
+                  checksum.write_text(
+                      digest + '  ' + p.name + '\n',
+                      encoding='utf-8'
                   )
 
-      - name: Upload application
+                  print(f'Created checksum: {checksum.name}')
+
+      - name: Upload compiled application
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.target }}
-          path: Importer/Cockatrice-Universal-Importer-*
+          name: Cockatrice-Universal-Importer-${{ matrix.target }}
+          path: Cockatrice_Oracle_XML_Importer_v1.0.0-rc5_Build_Source/Cockatrice-Universal-Importer-*
           if-no-files-found: error
+          retention-days: 30
