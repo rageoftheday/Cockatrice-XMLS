@@ -8,7 +8,7 @@ https://raw.githubusercontent.com/rageoftheday/Cockatrice-XMLS/refs/heads/main/t
 
 ======================================================================================================
 
-Cockatrice Oracle Importer (also included the python script)
+Cockatrice Oracle Importer (also included the python script) Cockatrice_Oracle_XML_Importer_v1.0.0-rc5_Build_Source.zip
 
 A free, standalone, cross-platform Cockatrice database importer and Oracle alternative. Supports official MTGJSON, RageOfTheDay, Ebbit and custom sources, with automatic extraction, XML renaming, validation, backups, restoration and saved provider preferences. No Python or Oracle installation required for standalone builds.
 
@@ -19,6 +19,9 @@ The Importer also performs several actions:
 - Replaces existing XML files.
 - Launches another executable (Cockatrice).
 - Runs without a console window.
+
+Extract the new ZIP and run to make into exe:
+.\build-windows.ps1
 
 =====================================================================================================
 
