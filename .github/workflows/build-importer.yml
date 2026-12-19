@@ -20,7 +20,7 @@ jobs:
           - os: macos-15-intel
             target: macOS-Intel
 
-          - os: macos-14
+          - os: macos-15
             target: macOS-ARM64
 
           - os: ubuntu-22.04
