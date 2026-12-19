@@ -21,6 +21,7 @@ The Importer also performs several actions:
 - Runs without a console window.
 
 =====================================================================================================
+
 Cockatrice Universal Deck Importer 5.0 R2–R11
 
 Improved 8–16 GB RAM performance and card database caching
