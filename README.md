@@ -5,6 +5,7 @@ https://raw.githubusercontent.com/rageoftheday/Cockatrice-XMLS/refs/heads/main/m
 token link: 
 
 https://raw.githubusercontent.com/rageoftheday/Cockatrice-XMLS/refs/heads/main/tokens.xml.xz
+
 ======================================================================================================
 
 Cockatrice Oracle Importer (also included the python script)
