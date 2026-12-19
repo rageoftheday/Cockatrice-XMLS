@@ -1,0 +1,44 @@
+name: Build standalone importer
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, target: Windows-x64}
+          - {os: macos-15-intel, target: macOS-Intel}
+          - {os: macos-14, target: macOS-ARM64}
+          - {os: ubuntu-22.04, target: Linux-x64}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m py_compile importer.pyw
+      - run: python -m PyInstaller --noconfirm --clean --onedir --windowed --noupx --name Cockatrice-Universal-Importer --collect-all ijson --collect-all certifi importer.pyw
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist/Cockatrice-Universal-Importer -DestinationPath Cockatrice-Universal-Importer-${{ matrix.target }}.zip
+      - if: runner.os == 'macOS'
+        run: ditto -c -k --sequesterRsrc --keepParent dist/Cockatrice-Universal-Importer.app Cockatrice-Universal-Importer-${{ matrix.target }}.zip
+      - if: runner.os == 'Linux'
+        run: tar -czf Cockatrice-Universal-Importer-${{ matrix.target }}.tar.gz -C dist Cockatrice-Universal-Importer
+      - shell: python
+        run: |
+          import pathlib, hashlib
+          for p in pathlib.Path('.').glob('Cockatrice-Universal-Importer-*'):
+              if p.is_file():
+                  pathlib.Path(str(p)+'.sha256').write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: Cockatrice-Universal-Importer-*
+          if-no-files-found: error
