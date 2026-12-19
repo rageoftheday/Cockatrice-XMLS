@@ -5,7 +5,19 @@ https://raw.githubusercontent.com/rageoftheday/Cockatrice-XMLS/refs/heads/main/m
 token link: 
 
 https://raw.githubusercontent.com/rageoftheday/Cockatrice-XMLS/refs/heads/main/tokens.xml.xz
+======================================================================================================
 
+Cockatrice Oracle Importer (also included the python script)
+
+A free, standalone, cross-platform Cockatrice database importer and Oracle alternative. Supports official MTGJSON, RageOfTheDay, Ebbit and custom sources, with automatic extraction, XML renaming, validation, backups, restoration and saved provider preferences. No Python or Oracle installation required for standalone builds.
+
+The Importer also performs several actions:
+- Extracts bundled files into a temporary directory.
+- Downloads files (xmls) from the internet.
+- Decompresses ZIP, XZ and GZIP files.
+- Replaces existing XML files.
+- Launches another executable (Cockatrice).
+- Runs without a console window.
 
 =====================================================================================================
 Cockatrice Universal Deck Importer 5.0 R2–R11
@@ -36,3 +48,10 @@ Commander → Sideboard
 Companion → Sideboard
 Sideboard → Sideboard
 Maybeboard / Considering → Optional prompt
+
+
+=======================================================================================================
+
+
+
+
