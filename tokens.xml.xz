@@ -9907,7 +9907,7 @@ A card with morph can be turned face up any time for its morph cost.)</text>
             <tablerow>0</tablerow>
         </card>
         <card>
-            <name>Egg Pawn Token</name>
+            <name>Myr Token</name>
             <prop>
                 <type>Token Artifact Creature — Myr</type>
                 <maintype>Creature</maintype>
@@ -9935,7 +9935,7 @@ A card with morph can be turned face up any time for its morph cost.)</text>
             <set picURL="https://cards.scryfall.io/large/front/1/8/187cf6d5-c352-48f2-b8bf-fe1bf946e2ac.jpg?1561756726" uuid="187cf6d5-c352-48f2-b8bf-fe1bf946e2ac" num="4">MRD</set>
             <reverse-related>Genesis Chamber</reverse-related>
             <reverse-related count="2">Master's Call</reverse-related>
-            <reverse-related>Memnarch, the Warden</reverse-related>
+            <reverse-related count="2">Memnarch, the Warden</reverse-related>
             <reverse-related>Mirrodin Besieged</reverse-related>
             <reverse-related count="4">Myr Battlesphere</reverse-related>
             <reverse-related>Myr Incubator</reverse-related>
@@ -9944,6 +9944,7 @@ A card with morph can be turned face up any time for its morph cost.)</text>
             <reverse-related>Myrsmith</reverse-related>
             <reverse-related>Origin Spellbomb</reverse-related>
             <reverse-related>Urtet, Remnant of Memnarch</reverse-related>
+            <reverse-related>Ghalma the Shaper</reverse-related>
             <token>1</token>
             <tablerow>2</tablerow>
         </card>
@@ -21387,7 +21388,7 @@ Get out the toploaders, you opened a God Pack.</text>
                 <maintype>Card</maintype>
                 <cmc>0</cmc>
             </prop>
-            <set picURL="https://cards.scryfall.io/large/front/f/9/f9fc7b5e-a4d9-48f1-af5d-ebc6ebc4aa70.jpg?1794599915" uuid="f9fc7b5e-a4d9-48f1-af5d-ebc6ebc4aa70" rarity="common" num="10">TNAU</set>
+            <set picURL="https://cards.scryfall.io/large/front/f/9/f9fc7b5e-a4d9-48f1-af5d-ebc6ebc4aa70.jpg?1797456272" uuid="f9fc7b5e-a4d9-48f1-af5d-ebc6ebc4aa70" rarity="common" num="10">TNAU</set>
             <token>1</token>
             <tablerow>2</tablerow>
         </card>
@@ -21640,7 +21641,7 @@ Get out the toploaders, you opened a God Pack.</text>
                 <cmc>0</cmc>
                 <pt>1/1</pt>
             </prop>
-            <set artist="Brendan Sullivan" picURL="https://cards.scryfall.io/large/front/4/0/40116092-622d-4dbb-9f32-6ccebbd9559b.jpg?1793708206" uuid="40116092-622d-4dbb-9f32-6ccebbd9559b" rarity="common" num="2906">SLD</set>
+            <set artist="Brendan Sullivan" picURL="https://cards.scryfall.io/large/front/4/0/40116092-622d-4dbb-9f32-6ccebbd9559b.jpg?1796042407" uuid="40116092-622d-4dbb-9f32-6ccebbd9559b" rarity="common" num="2906">SLD</set>
             <token>1</token>
             <tablerow>2</tablerow>
         </card>
@@ -21653,7 +21654,7 @@ Get out the toploaders, you opened a God Pack.</text>
                 <cmc>0</cmc>
                 <pt>5/5</pt>
             </prop>
-            <set artist="Simon Dominic" picURL="https://cards.scryfall.io/large/front/6/4/6476a5e8-938d-4ca8-bb45-725ab1bd4a38.jpg?1795005419" uuid="6476a5e8-938d-4ca8-bb45-725ab1bd4a38" rarity="common" num="2925">SLD</set>
+            <set artist="Simon Dominic" picURL="https://cards.scryfall.io/large/front/6/4/6476a5e8-938d-4ca8-bb45-725ab1bd4a38.jpg?1796042258" uuid="6476a5e8-938d-4ca8-bb45-725ab1bd4a38" rarity="common" num="2925">SLD</set>
             <token>1</token>
             <tablerow>2</tablerow>
         </card>
@@ -21665,7 +21666,7 @@ Get out the toploaders, you opened a God Pack.</text>
                 <maintype>Artifact</maintype>
                 <cmc>0</cmc>
             </prop>
-            <set artist="Raymond Swanland" picURL="https://cards.scryfall.io/large/front/c/8/c860c832-ab9d-4618-9d7b-6e9e2807c885.jpg?1795006880" uuid="c860c832-ab9d-4618-9d7b-6e9e2807c885" rarity="common" num="2931">SLD</set>
+            <set artist="Raymond Swanland" picURL="https://cards.scryfall.io/large/front/c/8/c860c832-ab9d-4618-9d7b-6e9e2807c885.jpg?1796042083" uuid="c860c832-ab9d-4618-9d7b-6e9e2807c885" rarity="common" num="2931">SLD</set>
             <reverse-related count="2">Unexpected Windfall</reverse-related>
             <token>1</token>
             <tablerow>2</tablerow>
